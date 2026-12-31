@@ -1,0 +1,19 @@
+{
+  "bin": {
+    "openaccess": "bin/openaccess.js",
+    "openaccess-monitor": "bin/monitor.js"
+  },
+  "dependencies": {},
+  "description": "Open-source, self-hostable website accessibility platform: audit, remediation, templates, monitoring, tester-network workflow, Arabic/English/French/Easy-Read reports.",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "main": "src/audit.js",
+  "name": "openaccess",
+  "scripts": {
+    "demo": "node bin/openaccess.js examples/bad.html --lang ar; node bin/openaccess.js examples/good.html",
+    "test": "node --test"
+  },
+  "version": "0.6.0"
+}
