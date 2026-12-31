@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساحة عمل إصلاح OpenAccess — examples/bad.html</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#111;background:#fff}
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;background:#111;color:#fff;padding:.5rem 1rem;z-index:10}
+.skip:focus{top:1rem;color:#fff}
+:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
+header,main,footer{max-width:52rem;margin:0 auto;padding:1rem}
+h1{font-size:1.6rem;line-height:1.3}
+h2{font-size:1.3rem;border-bottom:2px solid #111;padding-bottom:.25rem;margin-top:2rem}
+h3{font-size:1.1rem;margin-top:1.5rem}
+h4{font-size:1rem;margin:1rem 0 .25rem}
+a{color:#0b5394;text-decoration:underline}
+.score{font-size:2.2rem;font-weight:700}
+.badge{display:inline-block;padding:.05rem .5rem;border:2px solid #111;border-radius:1rem;font-size:.85rem;font-weight:700}
+.serious{background:#f8d7da;color:#58151c}
+.moderate{background:#fff3cd;color:#664d03}
+.minor{background:#e2e3e5;color:#41464b}
+section.rule{border:1px solid #555;border-radius:.5rem;padding:1rem;margin:1rem 0}
+pre{background:#f4f4f4;border:1px solid #999;border-radius:.25rem;padding:.75rem;overflow-x:auto;direction:ltr;text-align:left}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.occ code{background:#f4f4f4;padding:.1rem .3rem}
+label{cursor:pointer}
+input[type="checkbox"]{width:1.25rem;height:1.25rem;vertical-align:middle}
+button{font:inherit;padding:.4rem 1rem;border:2px solid #111;background:#fff;color:#111;border-radius:.25rem;cursor:pointer}
+progress{width:100%;height:1.25rem}
+.done-label{font-weight:700}
+@media print{
+  body{font-size:11pt}
+  .skip,button{display:none}
+  section.rule{break-inside:avoid;border-color:#000}
+  pre{white-space:pre-wrap}
+  a{color:#000}
+  header,main,footer{max-width:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+<header>
+<h1>مساحة عمل إصلاح OpenAccess</h1>
+<p>المصدر المفحوص: <code>examples/bad.html</code></p>
+</header>
+<main id="main" tabindex="-1">
+<h2>الملخص</h2>
+<p><span class="score">0/100</span> النتيجة · 15 مشكلة (8 خطيرة, 7 متوسطة, 0 بسيطة)</p>
+<p>فحص آلي جزئي فقط: لا يثبت مطابقة WCAG، والاختبار البشري مع ذوي الإعاقة ضروري.</p>
+<h3>تقدمك</h3>
+<p id="progress-text" data-template="أنجزت {done} من {total} من عناصر القائمة" aria-live="polite">أنجزت 0 من 22 من عناصر القائمة</p>
+<progress id="progress-bar" max="22" value="0" aria-label="تقدمك"></progress>
+<p><button type="button" id="reset-progress">تصفير التقدم</button> <button type="button" id="print-report">اطبع هذا التقرير</button></p>
+<h2>كيف تستعمل مساحة العمل هذه</h2>
+<ol>
+<li>اشتغل على مجموعة قاعدة واحدة في كل مرة، وابدأ بالمشاكل الخطيرة.</li>
+<li>اتبع الخطوات، قارن كود «قبل» و«بعد»، ثم أصلح كل المواضع المذكورة.</li>
+<li>علّم مربع الاختيار عند إصلاح مجموعة. يُحفظ تقدمك في هذا المتصفح (localStorage)، فيمكنك إغلاق الملف والعودة لاحقاً.</li>
+<li>عند تعليم كل شيء، أعد الاختبار بالأمر والفحوص اليدوية في النهاية.</li>
+</ol>
+<h2>المشاكل مجمعة حسب القاعدة</h2>
+<section class="rule" aria-labelledby="h-button-name">
+<h3 id="h-button-name"><span class="badge serious">خطيرة</span> زر بلا اسم مفهوم (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> مستخدم قارئ الشاشة يسمع «زر» فقط دون معرفة وظيفته.</p>
+<ul class="occ">
+<li>سطر 14<br><code>&lt;button&gt;&lt;img src=&quot;send.png&quot; alt=&quot;&quot;&gt;&lt;/button&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>ضع نصاً ظاهراً داخل الزر يقول وظيفته (إرسال، بحث، إغلاق).</li>
+<li>زر بأيقونة فقط: أضف aria-label بنفس الكلمات، وأعطِ صورة الأيقونة alt=&quot;&quot; فارغاً.</li>
+<li>اختبر: تنقّل بـ Tab إلى الزر مع قارئ شاشة — يجب أن يعلن وظيفته.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;button&gt;&lt;img src=&quot;send.png&quot; alt=&quot;&quot;&gt;&lt;/button&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;button type=&quot;submit&quot;&gt;إرسال الطلب&lt;/button&gt;
+&lt;!-- أو أيقونة فقط: --&gt;
+&lt;button aria-label=&quot;إرسال الطلب&quot;&gt;&lt;img src=&quot;send.png&quot; alt=&quot;&quot;&gt;&lt;/button&gt;</code></pre>
+<p><input type="checkbox" id="fix-button-name" data-progress="fix-button-name"> <label class="done-label" for="fix-button-name">علّم كمُصلَح: زر بلا اسم مفهوم</label></p>
+</section>
+<section class="rule" aria-labelledby="h-contrast">
+<h3 id="h-contrast"><span class="badge serious">خطيرة</span> تباين النص قد يكون ضعيفاً (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> النص ضعيف التباين صعب أو مستحيل القراءة لضعاف البصر.</p>
+<ul class="occ">
+<li>سطر 11 — 2.32:1<br><code>style=&quot;color:#aaaaaa;background:#ffffff&quot;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>لاحظ النسبة المذكورة؛ النص العادي يحتاج 4.5:1 على الأقل، والنص الكبير (24px فأكثر، أو 19px عريض) يحتاج 3:1 على الأقل.</li>
+<li>غمّق لون النص أو فتّح الخلفية (أو العكس في السمات الداكنة) حتى تنجح النسبة.</li>
+<li>أعد الفحص بأداة تباين وبإعادة تشغيل OpenAccess؛ وافحص أيضاً حالات التمرير والتركيز والتعطيل.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;p style=&quot;color:#aaaaaa;background:#ffffff&quot;&gt;…&lt;/p&gt;  &lt;!-- 2.32:1 --&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;p style=&quot;color:#333333;background:#ffffff&quot;&gt;…&lt;/p&gt;  &lt;!-- 12.63:1 --&gt;</code></pre>
+<p><input type="checkbox" id="fix-contrast" data-progress="fix-contrast"> <label class="done-label" for="fix-contrast">علّم كمُصلَح: تباين النص قد يكون ضعيفاً</label></p>
+</section>
+<section class="rule" aria-labelledby="h-doc-title">
+<h3 id="h-doc-title"><span class="badge serious">خطيرة</span> الصفحة بلا عنوان (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> العنوان أول ما يعلنه قارئ الشاشة ويسمّي تبويب المتصفح.</p>
+<ul class="occ">
+<li></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>ابحث عن قسم head في الصفحة.</li>
+<li>أضف عنصر title باسم قصير لهذه الصفحة بالذات (لا اسم الموقع فقط).</li>
+<li>اجعل عنوان كل صفحة مختلفاً حتى تتميز التبويبات والسجل.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;head&gt;
+  &lt;!-- بلا عنوان --&gt;
+&lt;/head&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;head&gt;
+  &lt;title&gt;متجر الحي — أوقات العمل والأسعار&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+<p><input type="checkbox" id="fix-doc-title" data-progress="fix-doc-title"> <label class="done-label" for="fix-doc-title">علّم كمُصلَح: الصفحة بلا عنوان</label></p>
+</section>
+<section class="rule" aria-labelledby="h-form-label">
+<h3 id="h-form-label"><span class="badge serious">خطيرة</span> حقل نموذج بلا تسمية (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> لا يعرف المستخدم ما الذي يكتبه، والنقر على التسمية لن يركّز الحقل.</p>
+<ul class="occ">
+<li>سطر 13<br><code>&lt;input type=&quot;text&quot; placeholder=&quot;Your name&quot;&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>أعطِ الحقل معرف id فريداً.</li>
+<li>أضف عنصر label تطابق خاصيته for ذلك المعرف، مع نص ظاهر يسمّي الحقل.</li>
+<li>أبقِ التسمية ظاهرة؛ placeholder يختفي أثناء الكتابة وليس تسمية.</li>
+<li>للمجموعات (راديو/مربعات) ضعها داخل fieldset مع legend.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;input type=&quot;text&quot; placeholder=&quot;اسمك&quot;&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;label for=&quot;name&quot;&gt;اسمك&lt;/label&gt;
+&lt;input id=&quot;name&quot; type=&quot;text&quot; autocomplete=&quot;name&quot;&gt;</code></pre>
+<p><input type="checkbox" id="fix-form-label" data-progress="fix-form-label"> <label class="done-label" for="fix-form-label">علّم كمُصلَح: حقل نموذج بلا تسمية</label></p>
+</section>
+<section class="rule" aria-labelledby="h-html-lang">
+<h3 id="h-html-lang"><span class="badge serious">خطيرة</span> لغة الصفحة غير معلنة (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> قد ينطق قارئ الشاشة الصفحة بلغة خاطئة.</p>
+<ul class="occ">
+<li>سطر 2<br><code>&lt;html&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>افتح قالب الصفحة وابحث عن وسم html الافتتاحي.</li>
+<li>أضف خاصية lang برمز لغة الصفحة (ar للعربية، en للإنجليزية).</li>
+<li>إذا كانت الصفحة بالعربية أو لغة تُكتب من اليمين، أضف أيضاً dir=&quot;rtl&quot;.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;html&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;</code></pre>
+<p><input type="checkbox" id="fix-html-lang" data-progress="fix-html-lang"> <label class="done-label" for="fix-html-lang">علّم كمُصلَح: لغة الصفحة غير معلنة</label></p>
+</section>
+<section class="rule" aria-labelledby="h-iframe-title">
+<h3 id="h-iframe-title"><span class="badge serious">خطيرة</span> إطار iframe بلا عنوان (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> مستخدم قارئ الشاشة لا يعرف محتوى الإطار المضمّن.</p>
+<ul class="occ">
+<li>سطر 19<br><code>&lt;iframe src=&quot;/map&quot;&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>حدد ما يعرضه الإطار المضمّن (خريطة، فيديو، نموذج، محادثة).</li>
+<li>أضف خاصية title تسمّي ذلك المحتوى، بلغة الصفحة.</li>
+<li>إذا كان الإطار للزينة أو مكرراً في مكان آخر، أخفِه عن التقنيات المساعدة بدلاً من ذلك (aria-hidden مع tabindex بقيمة -1).</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;iframe src=&quot;/map&quot;&gt;&lt;/iframe&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;iframe src=&quot;/map&quot; title=&quot;خريطة الوصول إلى المتجر&quot;&gt;&lt;/iframe&gt;</code></pre>
+<p><input type="checkbox" id="fix-iframe-title" data-progress="fix-iframe-title"> <label class="done-label" for="fix-iframe-title">علّم كمُصلَح: إطار iframe بلا عنوان</label></p>
+</section>
+<section class="rule" aria-labelledby="h-img-alt">
+<h3 id="h-img-alt"><span class="badge serious">خطيرة</span> صورة بلا نص بديل (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> المستخدم الكفيف لا يسمع شيئاً عن هذه الصورة أو يسمع اسم الملف.</p>
+<ul class="occ">
+<li>سطر 10<br><code>&lt;img src=&quot;shop.jpg&quot;&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>لكل صورة مذكورة قرر: هل تحمل معلومة أم هي للزينة؟</li>
+<li>صورة ذات معلومة: اكتب نصاً بديلاً يقول ما يتعلمه المبصر منها، في كلمات قليلة. لا تبدأ بـ«صورة».</li>
+<li>صورة زينة: استعمل alt=&quot;&quot; فارغاً حتى يتخطاها قارئ الشاشة.</li>
+<li>لا تترك alt غائباً أبداً، ولا تستعمل اسم الملف نصاً بديلاً.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;img src=&quot;shop.jpg&quot;&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;img src=&quot;shop.jpg&quot; alt=&quot;واجهة المتجر بمظلة خضراء&quot;&gt;
+&lt;!-- للزينة فقط: --&gt;
+&lt;img src=&quot;divider.png&quot; alt=&quot;&quot;&gt;</code></pre>
+<p><input type="checkbox" id="fix-img-alt" data-progress="fix-img-alt"> <label class="done-label" for="fix-img-alt">علّم كمُصلَح: صورة بلا نص بديل</label></p>
+</section>
+<section class="rule" aria-labelledby="h-viewport-zoom">
+<h3 id="h-viewport-zoom"><span class="badge serious">خطيرة</span> التكبير معطّل (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> منع التكبير يحرم ضعاف البصر من تكبير النص.</p>
+<ul class="occ">
+<li>سطر 4<br><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, user-scalable=no&quot;&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>ابحث عن وسم viewport في head.</li>
+<li>احذف user-scalable=no وأي maximum-scale أقل من 2.</li>
+<li>أبقِ width=device-width وinitial-scale=1 حتى يبقى التخطيط مناسباً للهواتف.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, user-scalable=no&quot;&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></pre>
+<p><input type="checkbox" id="fix-viewport-zoom" data-progress="fix-viewport-zoom"> <label class="done-label" for="fix-viewport-zoom">علّم كمُصلَح: التكبير معطّل</label></p>
+</section>
+<section class="rule" aria-labelledby="h-duplicate-id">
+<h3 id="h-duplicate-id"><span class="badge moderate">متوسطة</span> معرف id مكرر (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> تكرار id يكسر التسميات والروابط ومراجع التقنيات المساعدة.</p>
+<ul class="occ">
+<li>سطر 18 — box<br><code>id=&quot;box&quot;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>ابحث عن كل عنصر يشارك المعرف المذكور.</li>
+<li>أعد تسمية الكل عدا واحد حتى يصبح كل id فريداً (صِف العنصر، مثل price-box وhours-box).</li>
+<li>حدّث كل ما يشير إلى المعرفات المعاد تسميتها: label for وaria-labelledby/describedby وروابط الأجزاء ومحددات CSS وJS.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;div id=&quot;box&quot;&gt;…&lt;/div&gt;
+&lt;div id=&quot;box&quot;&gt;…&lt;/div&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;div id=&quot;price-box&quot;&gt;…&lt;/div&gt;
+&lt;div id=&quot;hours-box&quot;&gt;…&lt;/div&gt;</code></pre>
+<p><input type="checkbox" id="fix-duplicate-id" data-progress="fix-duplicate-id"> <label class="done-label" for="fix-duplicate-id">علّم كمُصلَح: معرف id مكرر</label></p>
+</section>
+<section class="rule" aria-labelledby="h-focus-outline">
+<h3 id="h-focus-outline"><span class="badge moderate">متوسطة</span> إطار التركيز محذوف في CSS (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> مستخدم لوحة المفاتيح لا يرى موضعه في الصفحة.</p>
+<ul class="occ">
+<li>سطر 5<br><code>outline&#58; none</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>ابحث عن قاعدة CSS التي تحذف إطار التركيز.</li>
+<li>احذف ذلك التصريح، أو استبدله بأسلوب تركيز مخصص قوي (إطار سميك مع إزاحة وتباين عالٍ).</li>
+<li>تنقّل بـ Tab عبر الصفحة: يجب أن يكون التركيز واضحاً على كل عنصر تفاعلي.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>a:focus { outline: /* removed */ none; }</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>:focus-visible {
+  outline: 3px solid #0b5394;
+  outline-offset: 2px;
+}</code></pre>
+<p><input type="checkbox" id="fix-focus-outline" data-progress="fix-focus-outline"> <label class="done-label" for="fix-focus-outline">علّم كمُصلَح: إطار التركيز محذوف في CSS</label></p>
+</section>
+<section class="rule" aria-labelledby="h-focus-tabindex">
+<h3 id="h-focus-tabindex"><span class="badge moderate">متوسطة</span> وجد tabindex موجب (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> قيمة tabindex أكبر من 0 تكسر ترتيب لوحة المفاتيح الطبيعي.</p>
+<ul class="occ">
+<li>سطر 17<br><code>tabindex=&quot;3</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>احذف كل قيمة tabindex موجبة.</li>
+<li>إذا كان ترتيب لوحة المفاتيح خاطئاً، أصلح ترتيب مصدر HTML بدلاً من ذلك — يجب أن يتبع الترتيب البصري ترتيب المصدر.</li>
+<li>استعمل tabindex بقيمة 0 فقط لجعل عنصر غير تفاعلي قابلاً للتركيز، و-1 فقط للتركيز المُدار بالبرمجة.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;div tabindex=&quot;3&quot;&gt;…&lt;/div&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;div&gt;…&lt;/div&gt;  &lt;!-- ترتيب طبيعي؛ العناصر التفاعلية قابلة للتركيز أصلاً --&gt;</code></pre>
+<p><input type="checkbox" id="fix-focus-tabindex" data-progress="fix-focus-tabindex"> <label class="done-label" for="fix-focus-tabindex">علّم كمُصلَح: وجد tabindex موجب</label></p>
+</section>
+<section class="rule" aria-labelledby="h-heading-h1">
+<h3 id="h-heading-h1"><span class="badge moderate">متوسطة</span> لا يوجد عنوان رئيسي h1 (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> العناوين هي وسيلة كثير من المستخدمين لتصفح الصفحة والتنقل فيها.</p>
+<ul class="occ">
+<li></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>اختر العنوان الواحد الذي يسمّي موضوع الصفحة كلها.</li>
+<li>اجعله h1 الوحيد (نسّقه بـ CSS؛ لا تختر مستوى العنوان حسب الحجم).</li>
+<li>اجعل عناوين الأقسام تحته h2، والأقسام الفرعية h3.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;h2&gt;مرحباً&lt;/h2&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;h1&gt;متجر الحي — أوقات العمل والأسعار&lt;/h1&gt;
+&lt;h2&gt;أوقات العمل&lt;/h2&gt;</code></pre>
+<p><input type="checkbox" id="fix-heading-h1" data-progress="fix-heading-h1"> <label class="done-label" for="fix-heading-h1">علّم كمُصلَح: لا يوجد عنوان رئيسي h1</label></p>
+</section>
+<section class="rule" aria-labelledby="h-heading-skip">
+<h3 id="h-heading-skip"><span class="badge moderate">متوسطة</span> مستويات العناوين تقفز (مثل h2 ثم h4) (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> القفز يوحي بأقسام مفقودة ويكسر التنقل بالعناوين.</p>
+<ul class="occ">
+<li>سطر 9 — h2 -&gt; h4<br><code>&lt;h4&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>اسرد عناوين الصفحة بالترتيب (قائمة عناوين قارئ الشاشة، أو اقرأ المصدر من الأعلى).</li>
+<li>أعد الترقيم حتى لا تقفز المستويات أكثر من خطوة: h1 ثم h2 ثم h3 — والرجوع للأعلى (h3 إلى h2) لا بأس به.</li>
+<li>استعمل CSS للحجم، لا مستوى العنوان للمظهر.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;h2&gt;العروض&lt;/h2&gt;
+&lt;h4&gt;اليوم فقط&lt;/h4&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;h2&gt;العروض&lt;/h2&gt;
+&lt;h3&gt;اليوم فقط&lt;/h3&gt;</code></pre>
+<p><input type="checkbox" id="fix-heading-skip" data-progress="fix-heading-skip"> <label class="done-label" for="fix-heading-skip">علّم كمُصلَح: مستويات العناوين تقفز (مثل h2 ثم h4)</label></p>
+</section>
+<section class="rule" aria-labelledby="h-link-text">
+<h3 id="h-link-text"><span class="badge moderate">متوسطة</span> نص الرابط فارغ أو غامض (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> «اضغط هنا» لا تخبر أحداً إلى أين يذهب الرابط.</p>
+<ul class="occ">
+<li>سطر 16<br><code>&lt;a href=&quot;/prices&quot;&gt;Click here&lt;/a&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>أعد كتابة نص الرابط حتى يسمّي الوجهة أو الفعل وحده.</li>
+<li>إذا ذهبت روابط عدة إلى أماكن مختلفة، يجب أن تختلف نصوصها.</li>
+<li>اذكر نوع الملف وحجمه للتنزيلات، مثل «(PDF، 200 KB)».</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;a href=&quot;/prices&quot;&gt;اضغط هنا&lt;/a&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;a href=&quot;/prices&quot;&gt;حمّل قائمة الأسعار (PDF)&lt;/a&gt;</code></pre>
+<p><input type="checkbox" id="fix-link-text" data-progress="fix-link-text"> <label class="done-label" for="fix-link-text">علّم كمُصلَح: نص الرابط فارغ أو غامض</label></p>
+</section>
+<section class="rule" aria-labelledby="h-video-captions">
+<h3 id="h-video-captions"><span class="badge moderate">متوسطة</span> فيديو بلا ترجمة مرئية (1 موضع)</h3>
+<p><strong>لماذا يهم:</strong> الصم وضعاف السمع لا يستطيعون متابعة الكلام.</p>
+<ul class="occ">
+<li>سطر 20<br><code>&lt;video src=&quot;tour.mp4&quot;&gt;&lt;/video&gt;</code></li>
+</ul>
+<h4>الإصلاح خطوة بخطوة</h4>
+<ol>
+<li>احصل على ملف ترجمة مرئية (WebVTT) أو اكتبه، يغطي كل الكلام والأصوات المهمة، بلغة الكلام.</li>
+<li>أضف عنصر track بنوع captions داخل عنصر video؛ وعلّم المسار الافتراضي.</li>
+<li>أضف ترجمات بلغات أخرى كمسارات إضافية عند حاجة جمهورك، ووفر نصاً مكتوباً للمحتوى الصوتي.</li>
+</ol>
+<h4>قبل (المشكلة)</h4>
+<pre><code>&lt;video src=&quot;tour.mp4&quot;&gt;&lt;/video&gt;</code></pre>
+<h4>بعد (الإصلاح)</h4>
+<pre><code>&lt;video src=&quot;tour.mp4&quot; controls&gt;
+  &lt;track kind=&quot;captions&quot; src=&quot;tour.ar.vtt&quot; srclang=&quot;ar&quot; label=&quot;العربية&quot; default&gt;
+&lt;/video&gt;</code></pre>
+<p><input type="checkbox" id="fix-video-captions" data-progress="fix-video-captions"> <label class="done-label" for="fix-video-captions">علّم كمُصلَح: فيديو بلا ترجمة مرئية</label></p>
+</section>
+<h2>إعادة الاختبار بعد الإصلاح</h2>
+<h3>أعد تشغيل الفحص (الأمر بالضبط)</h3>
+<p>شغّل هذا من مجلد OpenAccess. يجب أن ترتفع النتيجة وتختفي القواعد المُصلَحة. وأعد توليد مساحة العمل هذه بالأمر الثاني للحصول على قائمة جديدة:</p>
+<pre><code>node bin/openaccess.js examples/bad.html --lang ar
+node bin/openaccess.js examples/bad.html --lang ar --format workspace --out remediation.html</code></pre>
+<h3>فحوص يدوية بلوحة المفاتيح وقارئ الشاشة</h3>
+<ul>
+<li><input type="checkbox" id="manual-1" data-progress="manual-1"> <label for="manual-1"><strong>أنجزت الفحص اليدوي 1:</strong> بلوحة المفاتيح فقط: تنقّل بـ Tab عبر الصفحة كلها. يجب الوصول إلى كل رابط وزر وحقل، بترتيب منطقي، مع إطار تركيز ظاهر بوضوح. فعّل العناصر بـ Enter أو Space.</label></li>
+<li><input type="checkbox" id="manual-2" data-progress="manual-2"> <label for="manual-2"><strong>أنجزت الفحص اليدوي 2:</strong> كبّر المتصفح إلى 200%. يجب أن يبقى النص مقروءاً دون تمرير أفقي ودون قصّ أي شيء.</label></li>
+<li><input type="checkbox" id="manual-3" data-progress="manual-3"> <label for="manual-3"><strong>أنجزت الفحص اليدوي 3:</strong> قارئ شاشة (NVDA أو JAWS أو VoiceOver أو TalkBack): تنقّل بالعناوين (مفتاح H) وتأكد أن البنية مفهومة.</label></li>
+<li><input type="checkbox" id="manual-4" data-progress="manual-4"> <label for="manual-4"><strong>أنجزت الفحص اليدوي 4:</strong> تنقّل بـ Tab إلى كل حقل وزر: يجب أن يعلن كل واحد اسماً أو تسمية واضحة، لا مجرد «حقل نص» أو «زر».</label></li>
+<li><input type="checkbox" id="manual-5" data-progress="manual-5"> <label for="manual-5"><strong>أنجزت الفحص اليدوي 5:</strong> استمع إلى الصور: الصور ذات المعنى يجب أن توصف، وصور الزينة يجب أن تُتخطى بصمت.</label></li>
+<li><input type="checkbox" id="manual-6" data-progress="manual-6"> <label for="manual-6"><strong>أنجزت الفحص اليدوي 6:</strong> شغّل الفيديو دون صوت: يجب أن تغطي الترجمة كل الكلام. وشغّله دون النظر: يجب أن يغطي الصوت أو الوصف العناصر البصرية المهمة.</label></li>
+<li><input type="checkbox" id="manual-7" data-progress="manual-7"> <label for="manual-7"><strong>أنجزت الفحص اليدوي 7:</strong> تأكد أن اللون ليس الوسيلة الوحيدة للإشارة (مثلاً الأخطاء لها نص أيضاً، والروابط مسطّرة أو مميزة بشكل آخر).</label></li>
+</ul>
+</main>
+<footer>
+<p>وُلّد بواسطة OpenAccess. فحص آلي جزئي فقط: لا يثبت مطابقة WCAG، والاختبار البشري مع ذوي الإعاقة ضروري.</p>
+</footer>
+<script>
+(function(){
+  var key="openaccess-workspace:examples/bad.html:ar";
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('input[data-progress]'));
+  var bar=document.getElementById('progress-bar');
+  var text=document.getElementById('progress-text');
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){saved={};}
+  function render(){
+    var done=boxes.filter(function(b){return b.checked;}).length;
+    if(bar){bar.max=boxes.length;bar.value=done;}
+    if(text){text.textContent=text.getAttribute('data-template').replace('{done}',done).replace('{total}',boxes.length);}
+  }
+  boxes.forEach(function(b){
+    if(saved[b.getAttribute('data-progress')])b.checked=true;
+    b.addEventListener('change',function(){
+      saved[b.getAttribute('data-progress')]=b.checked;
+      try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+      render();
+    });
+  });
+  var reset=document.getElementById('reset-progress');
+  if(reset)reset.addEventListener('click',function(){
+    saved={};try{localStorage.removeItem(key);}catch(e){}
+    boxes.forEach(function(b){b.checked=false;});render();
+  });
+  var print=document.getElementById('print-report');
+  if(print)print.addEventListener('click',function(){window.print();});
+  render();
+})();
+</script>
+</body>
+</html>

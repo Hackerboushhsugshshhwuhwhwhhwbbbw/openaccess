@@ -1,0 +1,48 @@
+{
+  "tool": "openaccess",
+  "version": 1,
+  "runs": [
+    {
+      "target": "examples/good.html",
+      "at": "2026-12-31T09:33:56.562Z",
+      "lang": "en",
+      "score": 100,
+      "total": 0,
+      "counts": {
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "rules": {}
+    },
+    {
+      "target": "examples/bad.html",
+      "at": "2026-12-31T09:33:56.587Z",
+      "lang": "en",
+      "score": 0,
+      "total": 15,
+      "counts": {
+        "serious": 8,
+        "moderate": 7,
+        "minor": 0
+      },
+      "rules": {
+        "html-lang": 1,
+        "doc-title": 1,
+        "img-alt": 1,
+        "form-label": 1,
+        "button-name": 1,
+        "link-text": 1,
+        "heading-h1": 1,
+        "heading-skip": 1,
+        "contrast": 1,
+        "focus-tabindex": 1,
+        "focus-outline": 1,
+        "viewport-zoom": 1,
+        "duplicate-id": 1,
+        "iframe-title": 1,
+        "video-captions": 1
+      }
+    }
+  ]
+}
