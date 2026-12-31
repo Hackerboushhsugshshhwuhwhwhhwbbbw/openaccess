@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a clinic appointment — OpenAccess template</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#111;background:#fff;font-size:1.0625rem}
+.wrap{max-width:44rem;margin-inline:auto;padding-inline:1rem}
+header{border-bottom:2px solid #111;padding-block:.5rem}
+.brand{font-weight:700;margin:.25rem 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .75rem}
+main{padding-block:1rem 2rem}
+footer{border-top:1px solid #555;padding-block:1rem;color:#222}
+a{color:#0645ad}
+a:visited{color:#0b3d91}
+:focus{outline:3px solid #9a4a00;outline-offset:2px}
+.skip{position:absolute;inset-inline-start:1rem;top:-6rem;background:#111;color:#fff;padding:.75rem 1rem;min-height:44px;z-index:10}
+.skip:visited{color:#fff}
+.skip:focus{top:1rem}
+.field{margin-block:1.25rem}
+label{display:block;font-weight:700;margin-bottom:.25rem}
+.hint{color:#333;margin:.15rem 0 .4rem}
+input,select,textarea{width:100%;min-height:44px;padding:.6rem;border:2px solid #444;border-radius:4px;font:inherit;color:#111;background:#fff}
+textarea{min-height:7rem}
+fieldset{border:2px solid #555;border-radius:4px;margin-block:1.25rem;padding:.75rem 1rem 1rem}
+legend{font-weight:700;padding-inline:.4rem}
+.choice{display:flex;align-items:center;gap:.6rem;min-height:44px;padding-block:.35rem}
+.choice input{width:1.5rem;height:1.5rem;min-height:1.5rem;flex:none;margin:0}
+.choice label{font-weight:400;margin:0;cursor:pointer}
+button{min-height:48px;padding:.8rem 1.5rem;background:#0b5cad;color:#fff;border:2px solid #0b5cad;border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#084a8a;border-color:#084a8a}
+.error-summary{border:3px solid #b00020;padding:1rem;margin-block:1rem}
+.error-text{color:#b00020;font-weight:700;margin:.3rem 0}
+[aria-invalid="true"]{border-color:#b00020}
+.summary{border:2px solid #555;border-radius:4px;padding:.5rem 1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<div class="wrap">
+<p class="brand">OpenAccess accessible templates</p>
+<nav aria-label="Page sections">
+<a href="#about">About this form</a>
+<a href="#help">Help and contact details</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Book a clinic appointment</h1>
+<p>Request an appointment at the clinic. We will contact you to confirm the exact time.</p>
+<section id="about" aria-labelledby="about-h">
+<h2 id="about-h">Before you start</h2>
+<ul>
+<li>For emergencies, call your local emergency number instead of using this form.</li>
+<li>The form takes about 3 minutes.</li>
+<li>You can request an interpreter or step-free access below.</li>
+</ul>
+</section>
+<section aria-labelledby="form-h">
+<h2 id="form-h">Appointment request form</h2>
+<!--
+  ERROR SUMMARY PATTERN (implement on the server; no JavaScript needed):
+  If validation fails, re-render this page keeping the entered values, and
+  put a summary box (class error-summary) at the top of main, with heading
+  text "There is a problem" and a list of links, one per error, each link
+  pointing to the field id (for example #email). Give the summary
+  tabindex=-1; add role=alert so it is announced, or move focus to it with
+  a small optional script. Mark each invalid field aria-invalid=true and
+  add an error message element (class error-text) next to it; add that
+  message element id to the field aria-describedby list. Example, as data:
+    field=email  aria-invalid=true  describedby=email-hint,email-error
+    error element id=email-error
+    error text="Enter an email address, like name@example.org"
+  Never rely on colour alone: the summary and error text carry the meaning.
+  Replace the form action value with your server endpoint before use.
+-->
+<form method="post" action="#">
+<div class="field">
+<label for="full-name">Full name (required)</label>
+<p class="hint" id="full-name-hint">Your full name as it appears on your ID.</p>
+<input id="full-name" name="full-name" aria-describedby="full-name-hint" required autocomplete="name" type="text">
+</div>
+<div class="field">
+<label for="phone">Phone number (required)</label>
+<p class="hint" id="phone-hint">Include the country code, for example <bdi dir="ltr">+213 555 000 000</bdi>.</p>
+<input id="phone" name="phone" aria-describedby="phone-hint" required autocomplete="tel" inputmode="tel" dir="ltr" type="tel">
+</div>
+<div class="field">
+<label for="email">Email address (optional)</label>
+<p class="hint" id="email-hint">Only if you want the confirmation by email.</p>
+<input id="email" name="email" aria-describedby="email-hint" autocomplete="email" inputmode="email" dir="ltr" type="email">
+</div>
+<div class="field">
+<label for="service">Service (required)</label>
+<p class="hint" id="service-hint">Choose the service you need.</p>
+<select id="service" name="service" aria-describedby="service-hint" required>
+<option value="">Choose a service</option>
+<option value="general">General consultation</option>
+<option value="dental">Dental check-up</option>
+<option value="eye">Eye test</option>
+<option value="physiotherapy">Physiotherapy</option>
+</select>
+</div>
+<div class="field">
+<label for="preferred-date">Preferred day (required)</label>
+<p class="hint" id="preferred-date-hint">Choose a day at least 2 working days from today.</p>
+<input id="preferred-date" name="preferred-date" aria-describedby="preferred-date-hint" required type="date">
+</div>
+<fieldset aria-describedby="preferred-time-hint"><legend>Preferred time of day (required)</legend>
+<p class="hint" id="preferred-time-hint">We confirm the exact appointment time by phone.</p>
+<div class="choice"><input id="preferred-time-morning" name="preferred-time" type="radio" value="morning" aria-describedby="preferred-time-hint" required><label for="preferred-time-morning">Morning (8:00–12:00)</label></div>
+<div class="choice"><input id="preferred-time-afternoon" name="preferred-time" type="radio" value="afternoon" aria-describedby="preferred-time-hint" required><label for="preferred-time-afternoon">Afternoon (12:00–17:00)</label></div>
+<div class="choice"><input id="preferred-time-evening" name="preferred-time" type="radio" value="evening" aria-describedby="preferred-time-hint" required><label for="preferred-time-evening">Evening (17:00–20:00)</label></div>
+</fieldset>
+<fieldset aria-describedby="first-visit-hint"><legend>Is this your first visit to this clinic? (required)</legend>
+<p class="hint" id="first-visit-hint">This helps us allow enough time for your appointment.</p>
+<div class="choice"><input id="first-visit-yes" name="first-visit" type="radio" value="yes" aria-describedby="first-visit-hint" required><label for="first-visit-yes">Yes, this is my first visit</label></div>
+<div class="choice"><input id="first-visit-no" name="first-visit" type="radio" value="no" aria-describedby="first-visit-hint" required><label for="first-visit-no">No, I have visited before</label></div>
+</fieldset>
+<fieldset aria-describedby="support-hint"><legend>Support you would like at the appointment (optional)</legend>
+<p class="hint" id="support-hint">Choose all that apply.</p>
+<div class="choice"><input id="support-interpreter" name="support" type="checkbox" value="interpreter" aria-describedby="support-hint"><label for="support-interpreter">Sign-language or spoken-language interpreter</label></div>
+<div class="choice"><input id="support-step-free" name="support" type="checkbox" value="step-free" aria-describedby="support-hint"><label for="support-step-free">Step-free access</label></div>
+<div class="choice"><input id="support-large-print" name="support" type="checkbox" value="large-print" aria-describedby="support-hint"><label for="support-large-print">Appointment letter in large print</label></div>
+<div class="choice"><input id="support-companion" name="support" type="checkbox" value="companion" aria-describedby="support-hint"><label for="support-companion">Space for a companion or carer</label></div>
+</fieldset>
+<div class="field">
+<label for="reason">Reason for the appointment (optional)</label>
+<p class="hint" id="reason-hint">A short description helps the clinic prepare. Do not include urgent symptoms here; call instead.</p>
+<textarea id="reason" name="reason" aria-describedby="reason-hint" rows="5"></textarea>
+</div>
+<div class="field"><p class="hint" id="consent-hint">Your details are used only to arrange this appointment.</p><div class="choice"><input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="consent-hint" required><label for="consent">I agree to be contacted about this appointment request. (required)</label></div></div>
+<p><button type="submit">Request appointment</button></p>
+</form>
+</section>
+<section id="help" aria-labelledby="help-h">
+<h2 id="help-h">Help and contact details</h2>
+<p>If you need help completing this form, or need it in another format (for example paper or large print), contact us and we will help.</p>
+<ul>
+<li><a href="mailto:support@example.org">Email the support team at <bdi dir="ltr">support@example.org</bdi></a></li>
+<li><a href="tel:+21300000000">Call the support team on <bdi dir="ltr">+213 00 000 000</bdi></a></li>
+</ul>
+</section>
+</main>
+<footer>
+<div class="wrap"><p>OpenAccess template. Replace the example contact details, options and form action before use.</p></div>
+</footer>
+</body>
+</html>

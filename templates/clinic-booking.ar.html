@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجز موعد في العيادة — قالب OpenAccess</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#111;background:#fff;font-size:1.0625rem}
+.wrap{max-width:44rem;margin-inline:auto;padding-inline:1rem}
+header{border-bottom:2px solid #111;padding-block:.5rem}
+.brand{font-weight:700;margin:.25rem 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .75rem}
+main{padding-block:1rem 2rem}
+footer{border-top:1px solid #555;padding-block:1rem;color:#222}
+a{color:#0645ad}
+a:visited{color:#0b3d91}
+:focus{outline:3px solid #9a4a00;outline-offset:2px}
+.skip{position:absolute;inset-inline-start:1rem;top:-6rem;background:#111;color:#fff;padding:.75rem 1rem;min-height:44px;z-index:10}
+.skip:visited{color:#fff}
+.skip:focus{top:1rem}
+.field{margin-block:1.25rem}
+label{display:block;font-weight:700;margin-bottom:.25rem}
+.hint{color:#333;margin:.15rem 0 .4rem}
+input,select,textarea{width:100%;min-height:44px;padding:.6rem;border:2px solid #444;border-radius:4px;font:inherit;color:#111;background:#fff}
+textarea{min-height:7rem}
+fieldset{border:2px solid #555;border-radius:4px;margin-block:1.25rem;padding:.75rem 1rem 1rem}
+legend{font-weight:700;padding-inline:.4rem}
+.choice{display:flex;align-items:center;gap:.6rem;min-height:44px;padding-block:.35rem}
+.choice input{width:1.5rem;height:1.5rem;min-height:1.5rem;flex:none;margin:0}
+.choice label{font-weight:400;margin:0;cursor:pointer}
+button{min-height:48px;padding:.8rem 1.5rem;background:#0b5cad;color:#fff;border:2px solid #0b5cad;border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#084a8a;border-color:#084a8a}
+.error-summary{border:3px solid #b00020;padding:1rem;margin-block:1rem}
+.error-text{color:#b00020;font-weight:700;margin:.3rem 0}
+[aria-invalid="true"]{border-color:#b00020}
+.summary{border:2px solid #555;border-radius:4px;padding:.5rem 1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+<header>
+<div class="wrap">
+<p class="brand">قوالب OpenAccess الميسّرة</p>
+<nav aria-label="أقسام الصفحة">
+<a href="#about">حول هذا النموذج</a>
+<a href="#help">المساعدة وبيانات الاتصال</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>حجز موعد في العيادة</h1>
+<p>اطلب موعداً في العيادة. سنتواصل معك لتأكيد الوقت الدقيق.</p>
+<section id="about" aria-labelledby="about-h">
+<h2 id="about-h">قبل أن تبدأ</h2>
+<ul>
+<li>في الحالات الطارئة، اتصل برقم الطوارئ المحلي بدلاً من استعمال هذا النموذج.</li>
+<li>يستغرق تعبئة النموذج حوالي 3 دقائق.</li>
+<li>يمكنك طلب مترجم أو مدخل بلا درجات في الأسفل.</li>
+</ul>
+</section>
+<section aria-labelledby="form-h">
+<h2 id="form-h">نموذج طلب الموعد</h2>
+<!--
+  نمط ملخص الأخطاء (يُنفَّذ في الخادم؛ لا حاجة إلى جافاسكربت):
+  إذا فشل التحقق، أعد عرض الصفحة مع الاحتفاظ بالقيم المُدخلة، وضع صندوق
+  ملخص (class error-summary) في أعلى main بعنوان «توجد مشكلة» وقائمة روابط،
+  رابط لكل خطأ يشير إلى معرف الحقل (مثال: #email). أعطِ الملخص
+  tabindex=-1 وأضف role=alert ليُعلَن، أو انقل التركيز إليه بسكربت صغير
+  اختياري. علّم كل حقل غير صالح بـ aria-invalid=true وأضف بجانبه عنصر رسالة
+  خطأ (class error-text)، وأضف معرف عنصر الرسالة إلى قائمة
+  aria-describedby للحقل. مثال كبيانات:
+    field=email  aria-invalid=true  describedby=email-hint,email-error
+    error element id=email-error
+  لا تعتمد على اللون وحده أبداً: الملخص ونص الخطأ يحملان المعنى.
+  استبدل قيمة action في النموذج بوجهة الخادم الخاصة بك قبل الاستعمال.
+-->
+<form method="post" action="#">
+<div class="field">
+<label for="full-name">الاسم الكامل (مطلوب)</label>
+<p class="hint" id="full-name-hint">اسمك الكامل كما يظهر في بطاقة الهوية.</p>
+<input id="full-name" name="full-name" aria-describedby="full-name-hint" required autocomplete="name" type="text">
+</div>
+<div class="field">
+<label for="phone">رقم الهاتف (مطلوب)</label>
+<p class="hint" id="phone-hint">أضف رمز البلد، مثال: <bdi dir="ltr">+213 555 000 000</bdi>.</p>
+<input id="phone" name="phone" aria-describedby="phone-hint" required autocomplete="tel" inputmode="tel" dir="ltr" type="tel">
+</div>
+<div class="field">
+<label for="email">البريد الإلكتروني (اختياري)</label>
+<p class="hint" id="email-hint">فقط إذا أردت التأكيد عبر البريد الإلكتروني.</p>
+<input id="email" name="email" aria-describedby="email-hint" autocomplete="email" inputmode="email" dir="ltr" type="email">
+</div>
+<div class="field">
+<label for="service">الخدمة (مطلوب)</label>
+<p class="hint" id="service-hint">اختر الخدمة التي تحتاجها.</p>
+<select id="service" name="service" aria-describedby="service-hint" required>
+<option value="">اختر خدمة</option>
+<option value="general">استشارة عامة</option>
+<option value="dental">فحص الأسنان</option>
+<option value="eye">فحص النظر</option>
+<option value="physiotherapy">العلاج الطبيعي</option>
+</select>
+</div>
+<div class="field">
+<label for="preferred-date">اليوم المفضل (مطلوب)</label>
+<p class="hint" id="preferred-date-hint">اختر يوماً بعد يومي عمل على الأقل من اليوم.</p>
+<input id="preferred-date" name="preferred-date" aria-describedby="preferred-date-hint" required type="date">
+</div>
+<fieldset aria-describedby="preferred-time-hint"><legend>الوقت المفضل من اليوم (مطلوب)</legend>
+<p class="hint" id="preferred-time-hint">نؤكد وقت الموعد الدقيق عبر الهاتف.</p>
+<div class="choice"><input id="preferred-time-morning" name="preferred-time" type="radio" value="morning" aria-describedby="preferred-time-hint" required><label for="preferred-time-morning">صباحاً (8:00–12:00)</label></div>
+<div class="choice"><input id="preferred-time-afternoon" name="preferred-time" type="radio" value="afternoon" aria-describedby="preferred-time-hint" required><label for="preferred-time-afternoon">بعد الظهر (12:00–17:00)</label></div>
+<div class="choice"><input id="preferred-time-evening" name="preferred-time" type="radio" value="evening" aria-describedby="preferred-time-hint" required><label for="preferred-time-evening">مساءً (17:00–20:00)</label></div>
+</fieldset>
+<fieldset aria-describedby="first-visit-hint"><legend>هل هذه زيارتك الأولى لهذه العيادة؟ (مطلوب)</legend>
+<p class="hint" id="first-visit-hint">يساعدنا هذا على تخصيص وقت كافٍ لموعدك.</p>
+<div class="choice"><input id="first-visit-yes" name="first-visit" type="radio" value="yes" aria-describedby="first-visit-hint" required><label for="first-visit-yes">نعم، هذه زيارتي الأولى</label></div>
+<div class="choice"><input id="first-visit-no" name="first-visit" type="radio" value="no" aria-describedby="first-visit-hint" required><label for="first-visit-no">لا، زرت العيادة من قبل</label></div>
+</fieldset>
+<fieldset aria-describedby="support-hint"><legend>الدعم الذي تريده في الموعد (اختياري)</legend>
+<p class="hint" id="support-hint">اختر كل ما يناسبك.</p>
+<div class="choice"><input id="support-interpreter" name="support" type="checkbox" value="interpreter" aria-describedby="support-hint"><label for="support-interpreter">مترجم لغة إشارة أو مترجم لغة منطوقة</label></div>
+<div class="choice"><input id="support-step-free" name="support" type="checkbox" value="step-free" aria-describedby="support-hint"><label for="support-step-free">مدخل بلا درجات</label></div>
+<div class="choice"><input id="support-large-print" name="support" type="checkbox" value="large-print" aria-describedby="support-hint"><label for="support-large-print">رسالة الموعد بخط كبير</label></div>
+<div class="choice"><input id="support-companion" name="support" type="checkbox" value="companion" aria-describedby="support-hint"><label for="support-companion">مكان لمرافق</label></div>
+</fieldset>
+<div class="field">
+<label for="reason">سبب الموعد (اختياري)</label>
+<p class="hint" id="reason-hint">وصف قصير يساعد العيادة على التحضير. لا تكتب أعراضاً عاجلة هنا؛ اتصل بدلاً من ذلك.</p>
+<textarea id="reason" name="reason" aria-describedby="reason-hint" rows="5"></textarea>
+</div>
+<div class="field"><p class="hint" id="consent-hint">تُستعمل معلوماتك لترتيب هذا الموعد فقط.</p><div class="choice"><input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="consent-hint" required><label for="consent">أوافق على التواصل معي حول طلب الموعد هذا. (مطلوب)</label></div></div>
+<p><button type="submit">طلب الموعد</button></p>
+</form>
+</section>
+<section id="help" aria-labelledby="help-h">
+<h2 id="help-h">المساعدة وبيانات الاتصال</h2>
+<p>إذا احتجت مساعدة في تعبئة هذا النموذج، أو احتجته بصيغة أخرى (مثل ورقية أو بخط كبير)، تواصل معنا وسنساعدك.</p>
+<ul>
+<li><a href="mailto:support@example.org">راسل فريق الدعم عبر <bdi dir="ltr">support@example.org</bdi></a></li>
+<li><a href="tel:+21300000000">اتصل بفريق الدعم على <bdi dir="ltr">+213 00 000 000</bdi></a></li>
+</ul>
+</section>
+</main>
+<footer>
+<div class="wrap"><p>قالب OpenAccess. استبدل بيانات الاتصال والخيارات التجريبية ووجهة إرسال النموذج قبل الاستعمال.</p></div>
+</footer>
+</body>
+</html>

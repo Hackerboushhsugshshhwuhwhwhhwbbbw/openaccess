@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for a job — OpenAccess template</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#111;background:#fff;font-size:1.0625rem}
+.wrap{max-width:44rem;margin-inline:auto;padding-inline:1rem}
+header{border-bottom:2px solid #111;padding-block:.5rem}
+.brand{font-weight:700;margin:.25rem 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .75rem}
+main{padding-block:1rem 2rem}
+footer{border-top:1px solid #555;padding-block:1rem;color:#222}
+a{color:#0645ad}
+a:visited{color:#0b3d91}
+:focus{outline:3px solid #9a4a00;outline-offset:2px}
+.skip{position:absolute;inset-inline-start:1rem;top:-6rem;background:#111;color:#fff;padding:.75rem 1rem;min-height:44px;z-index:10}
+.skip:visited{color:#fff}
+.skip:focus{top:1rem}
+.field{margin-block:1.25rem}
+label{display:block;font-weight:700;margin-bottom:.25rem}
+.hint{color:#333;margin:.15rem 0 .4rem}
+input,select,textarea{width:100%;min-height:44px;padding:.6rem;border:2px solid #444;border-radius:4px;font:inherit;color:#111;background:#fff}
+textarea{min-height:7rem}
+fieldset{border:2px solid #555;border-radius:4px;margin-block:1.25rem;padding:.75rem 1rem 1rem}
+legend{font-weight:700;padding-inline:.4rem}
+.choice{display:flex;align-items:center;gap:.6rem;min-height:44px;padding-block:.35rem}
+.choice input{width:1.5rem;height:1.5rem;min-height:1.5rem;flex:none;margin:0}
+.choice label{font-weight:400;margin:0;cursor:pointer}
+button{min-height:48px;padding:.8rem 1.5rem;background:#0b5cad;color:#fff;border:2px solid #0b5cad;border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#084a8a;border-color:#084a8a}
+.error-summary{border:3px solid #b00020;padding:1rem;margin-block:1rem}
+.error-text{color:#b00020;font-weight:700;margin:.3rem 0}
+[aria-invalid="true"]{border-color:#b00020}
+.summary{border:2px solid #555;border-radius:4px;padding:.5rem 1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<div class="wrap">
+<p class="brand">OpenAccess accessible templates</p>
+<nav aria-label="Page sections">
+<a href="#about">About this form</a>
+<a href="#help">Help and contact details</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Apply for a job</h1>
+<p>Apply for one of our open roles. We reply to every applicant.</p>
+<section id="about" aria-labelledby="about-h">
+<h2 id="about-h">Before you start</h2>
+<ul>
+<li>The form takes about 10 minutes.</li>
+<li>You can upload a CV, or describe your experience in the cover note instead.</li>
+<li>Ask us if you need the application in another format, or adjustments for an interview.</li>
+</ul>
+</section>
+<section aria-labelledby="form-h">
+<h2 id="form-h">Application form</h2>
+<!--
+  ERROR SUMMARY PATTERN (implement on the server; no JavaScript needed):
+  If validation fails, re-render this page keeping the entered values, and
+  put a summary box (class error-summary) at the top of main, with heading
+  text "There is a problem" and a list of links, one per error, each link
+  pointing to the field id (for example #email). Give the summary
+  tabindex=-1; add role=alert so it is announced, or move focus to it with
+  a small optional script. Mark each invalid field aria-invalid=true and
+  add an error message element (class error-text) next to it; add that
+  message element id to the field aria-describedby list. Example, as data:
+    field=email  aria-invalid=true  describedby=email-hint,email-error
+    error element id=email-error
+    error text="Enter an email address, like name@example.org"
+  Never rely on colour alone: the summary and error text carry the meaning.
+  Replace the form action value with your server endpoint before use.
+-->
+<form method="post" action="#">
+<div class="field">
+<label for="full-name">Full name (required)</label>
+<p class="hint" id="full-name-hint">Your full name as it appears on your ID.</p>
+<input id="full-name" name="full-name" aria-describedby="full-name-hint" required autocomplete="name" type="text">
+</div>
+<div class="field">
+<label for="email">Email address (required)</label>
+<p class="hint" id="email-hint">We send your confirmation to this address.</p>
+<input id="email" name="email" aria-describedby="email-hint" required autocomplete="email" inputmode="email" dir="ltr" type="email">
+</div>
+<div class="field">
+<label for="phone">Phone number (required)</label>
+<p class="hint" id="phone-hint">Include the country code, for example <bdi dir="ltr">+213 555 000 000</bdi>.</p>
+<input id="phone" name="phone" aria-describedby="phone-hint" required autocomplete="tel" inputmode="tel" dir="ltr" type="tel">
+</div>
+<div class="field">
+<label for="role">Role (required)</label>
+<p class="hint" id="role-hint">Choose the role you are applying for.</p>
+<select id="role" name="role" aria-describedby="role-hint" required>
+<option value="">Choose a role</option>
+<option value="support">Customer support assistant</option>
+<option value="warehouse">Warehouse assistant</option>
+<option value="driver">Delivery driver</option>
+<option value="administrator">Office administrator</option>
+</select>
+</div>
+<fieldset aria-describedby="experience-hint"><legend>Years of relevant experience (required)</legend>
+<p class="hint" id="experience-hint">Paid work, volunteering and caring experience all count.</p>
+<div class="choice"><input id="experience-under-1" name="experience" type="radio" value="under-1" aria-describedby="experience-hint" required><label for="experience-under-1">Less than 1 year</label></div>
+<div class="choice"><input id="experience-1-to-3" name="experience" type="radio" value="1-to-3" aria-describedby="experience-hint" required><label for="experience-1-to-3">1 to 3 years</label></div>
+<div class="choice"><input id="experience-over-3" name="experience" type="radio" value="over-3" aria-describedby="experience-hint" required><label for="experience-over-3">More than 3 years</label></div>
+</fieldset>
+<fieldset aria-describedby="skills-hint"><legend>Skills you have (optional)</legend>
+<p class="hint" id="skills-hint">Choose all that apply. It is fine if you choose none.</p>
+<div class="choice"><input id="skills-computer" name="skills" type="checkbox" value="computer" aria-describedby="skills-hint"><label for="skills-computer">Using a computer for email and documents</label></div>
+<div class="choice"><input id="skills-driving" name="skills" type="checkbox" value="driving" aria-describedby="skills-hint"><label for="skills-driving">Driving licence</label></div>
+<div class="choice"><input id="skills-languages" name="skills" type="checkbox" value="languages" aria-describedby="skills-hint"><label for="skills-languages">Speaking more than one language</label></div>
+<div class="choice"><input id="skills-payments" name="skills" type="checkbox" value="payments" aria-describedby="skills-hint"><label for="skills-payments">Handling cash or payments</label></div>
+</fieldset>
+<div class="field">
+<label for="cv">Upload your CV (optional)</label>
+<p class="hint" id="cv-hint">PDF or Word document, up to 5 MB. Optional if you write a cover note below.</p>
+<input id="cv" name="cv" aria-describedby="cv-hint" type="file" accept=".pdf,.doc,.docx">
+</div>
+<div class="field">
+<label for="cover-note">Cover note (optional)</label>
+<p class="hint" id="cover-note-hint">Tell us why you want this job and about your relevant experience. A few sentences are enough.</p>
+<textarea id="cover-note" name="cover-note" aria-describedby="cover-note-hint" rows="5"></textarea>
+</div>
+<div class="field">
+<label for="adjustments">Interview adjustments (optional)</label>
+<p class="hint" id="adjustments-hint">Tell us anything that would help you at interview, for example step-free access, an interpreter, or questions in advance.</p>
+<textarea id="adjustments" name="adjustments" aria-describedby="adjustments-hint" rows="5"></textarea>
+</div>
+<div class="field"><p class="hint" id="consent-hint">We use your details only for this application.</p><div class="choice"><input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="consent-hint" required><label for="consent">I confirm the details I gave are correct. (required)</label></div></div>
+<p><button type="submit">Submit application</button></p>
+</form>
+</section>
+<section id="help" aria-labelledby="help-h">
+<h2 id="help-h">Help and contact details</h2>
+<p>If you need help completing this form, or need it in another format (for example paper or large print), contact us and we will help.</p>
+<ul>
+<li><a href="mailto:support@example.org">Email the support team at <bdi dir="ltr">support@example.org</bdi></a></li>
+<li><a href="tel:+21300000000">Call the support team on <bdi dir="ltr">+213 00 000 000</bdi></a></li>
+</ul>
+</section>
+</main>
+<footer>
+<div class="wrap"><p>OpenAccess template. Replace the example contact details, options and form action before use.</p></div>
+</footer>
+</body>
+</html>

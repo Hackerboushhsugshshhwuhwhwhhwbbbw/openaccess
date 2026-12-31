@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrol on a course — OpenAccess template</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#111;background:#fff;font-size:1.0625rem}
+.wrap{max-width:44rem;margin-inline:auto;padding-inline:1rem}
+header{border-bottom:2px solid #111;padding-block:.5rem}
+.brand{font-weight:700;margin:.25rem 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .75rem}
+main{padding-block:1rem 2rem}
+footer{border-top:1px solid #555;padding-block:1rem;color:#222}
+a{color:#0645ad}
+a:visited{color:#0b3d91}
+:focus{outline:3px solid #9a4a00;outline-offset:2px}
+.skip{position:absolute;inset-inline-start:1rem;top:-6rem;background:#111;color:#fff;padding:.75rem 1rem;min-height:44px;z-index:10}
+.skip:visited{color:#fff}
+.skip:focus{top:1rem}
+.field{margin-block:1.25rem}
+label{display:block;font-weight:700;margin-bottom:.25rem}
+.hint{color:#333;margin:.15rem 0 .4rem}
+input,select,textarea{width:100%;min-height:44px;padding:.6rem;border:2px solid #444;border-radius:4px;font:inherit;color:#111;background:#fff}
+textarea{min-height:7rem}
+fieldset{border:2px solid #555;border-radius:4px;margin-block:1.25rem;padding:.75rem 1rem 1rem}
+legend{font-weight:700;padding-inline:.4rem}
+.choice{display:flex;align-items:center;gap:.6rem;min-height:44px;padding-block:.35rem}
+.choice input{width:1.5rem;height:1.5rem;min-height:1.5rem;flex:none;margin:0}
+.choice label{font-weight:400;margin:0;cursor:pointer}
+button{min-height:48px;padding:.8rem 1.5rem;background:#0b5cad;color:#fff;border:2px solid #0b5cad;border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#084a8a;border-color:#084a8a}
+.error-summary{border:3px solid #b00020;padding:1rem;margin-block:1rem}
+.error-text{color:#b00020;font-weight:700;margin:.3rem 0}
+[aria-invalid="true"]{border-color:#b00020}
+.summary{border:2px solid #555;border-radius:4px;padding:.5rem 1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<div class="wrap">
+<p class="brand">OpenAccess accessible templates</p>
+<nav aria-label="Page sections">
+<a href="#about">About this form</a>
+<a href="#help">Help and contact details</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Enrol on a course</h1>
+<p>Use this form to enrol on a course. We will confirm your place by email or phone.</p>
+<section id="about" aria-labelledby="about-h">
+<h2 id="about-h">Before you start</h2>
+<ul>
+<li>The form takes about 5 minutes.</li>
+<li>Fields marked required must be completed.</li>
+<li>You can ask for course materials in another format in the accessibility needs box.</li>
+</ul>
+</section>
+<section aria-labelledby="form-h">
+<h2 id="form-h">Enrolment form</h2>
+<!--
+  ERROR SUMMARY PATTERN (implement on the server; no JavaScript needed):
+  If validation fails, re-render this page keeping the entered values, and
+  put a summary box (class error-summary) at the top of main, with heading
+  text "There is a problem" and a list of links, one per error, each link
+  pointing to the field id (for example #email). Give the summary
+  tabindex=-1; add role=alert so it is announced, or move focus to it with
+  a small optional script. Mark each invalid field aria-invalid=true and
+  add an error message element (class error-text) next to it; add that
+  message element id to the field aria-describedby list. Example, as data:
+    field=email  aria-invalid=true  describedby=email-hint,email-error
+    error element id=email-error
+    error text="Enter an email address, like name@example.org"
+  Never rely on colour alone: the summary and error text carry the meaning.
+  Replace the form action value with your server endpoint before use.
+-->
+<form method="post" action="#">
+<div class="field">
+<label for="full-name">Full name (required)</label>
+<p class="hint" id="full-name-hint">Your full name as it appears on your ID.</p>
+<input id="full-name" name="full-name" aria-describedby="full-name-hint" required autocomplete="name" type="text">
+</div>
+<div class="field">
+<label for="email">Email address (required)</label>
+<p class="hint" id="email-hint">We send your confirmation to this address.</p>
+<input id="email" name="email" aria-describedby="email-hint" required autocomplete="email" inputmode="email" dir="ltr" type="email">
+</div>
+<div class="field">
+<label for="phone">Phone number (required)</label>
+<p class="hint" id="phone-hint">Include the country code, for example <bdi dir="ltr">+213 555 000 000</bdi>.</p>
+<input id="phone" name="phone" aria-describedby="phone-hint" required autocomplete="tel" inputmode="tel" dir="ltr" type="tel">
+</div>
+<div class="field">
+<label for="date-of-birth">Date of birth (optional)</label>
+<p class="hint" id="date-of-birth-hint">Only if the course has an age requirement. The format depends on your browser.</p>
+<input id="date-of-birth" name="date-of-birth" aria-describedby="date-of-birth-hint" autocomplete="bday" type="date">
+</div>
+<div class="field">
+<label for="course">Course (required)</label>
+<p class="hint" id="course-hint">Choose one course. Start dates are shown next to each course.</p>
+<select id="course" name="course" aria-describedby="course-hint" required>
+<option value="">Choose a course</option>
+<option value="computer-basics">Computer basics — starts 12 January</option>
+<option value="english-for-work">English for work — starts 19 January</option>
+<option value="accounting-basics">Accounting basics — starts 26 January</option>
+</select>
+</div>
+<fieldset aria-describedby="level-hint"><legend>Your current level (required)</legend>
+<p class="hint" id="level-hint">Choose the option closest to your experience.</p>
+<div class="choice"><input id="level-beginner" name="level" type="radio" value="beginner" aria-describedby="level-hint" required><label for="level-beginner">Beginner — I am new to this subject</label></div>
+<div class="choice"><input id="level-some-experience" name="level" type="radio" value="some-experience" aria-describedby="level-hint" required><label for="level-some-experience">Some experience — I have studied or worked in this subject before</label></div>
+<div class="choice"><input id="level-advanced" name="level" type="radio" value="advanced" aria-describedby="level-hint" required><label for="level-advanced">Advanced — I can already do most tasks on my own</label></div>
+</fieldset>
+<fieldset aria-describedby="contact-preferences-hint"><legend>How may we contact you about this course? (optional)</legend>
+<p class="hint" id="contact-preferences-hint">Choose all that apply. We only contact you about this enrolment.</p>
+<div class="choice"><input id="contact-preferences-email" name="contact-preferences" type="checkbox" value="email" aria-describedby="contact-preferences-hint"><label for="contact-preferences-email">Email</label></div>
+<div class="choice"><input id="contact-preferences-phone" name="contact-preferences" type="checkbox" value="phone" aria-describedby="contact-preferences-hint"><label for="contact-preferences-phone">Phone call</label></div>
+<div class="choice"><input id="contact-preferences-sms" name="contact-preferences" type="checkbox" value="sms" aria-describedby="contact-preferences-hint"><label for="contact-preferences-sms">Text message (SMS)</label></div>
+</fieldset>
+<div class="field">
+<label for="accessibility-needs">Accessibility needs (optional)</label>
+<p class="hint" id="accessibility-needs-hint">Tell us about anything that would help you take part, for example large print, a sign-language interpreter, or step-free access. You do not need to share medical details.</p>
+<textarea id="accessibility-needs" name="accessibility-needs" aria-describedby="accessibility-needs-hint" rows="5"></textarea>
+</div>
+<div class="field"><p class="hint" id="consent-hint">You can withdraw at any time by contacting us.</p><div class="choice"><input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="consent-hint" required><label for="consent">I confirm the details I gave are correct and I agree to be contacted about this enrolment. (required)</label></div></div>
+<p><button type="submit">Submit enrolment</button></p>
+</form>
+</section>
+<section id="help" aria-labelledby="help-h">
+<h2 id="help-h">Help and contact details</h2>
+<p>If you need help completing this form, or need it in another format (for example paper or large print), contact us and we will help.</p>
+<ul>
+<li><a href="mailto:support@example.org">Email the support team at <bdi dir="ltr">support@example.org</bdi></a></li>
+<li><a href="tel:+21300000000">Call the support team on <bdi dir="ltr">+213 00 000 000</bdi></a></li>
+</ul>
+</section>
+</main>
+<footer>
+<div class="wrap"><p>OpenAccess template. Replace the example contact details, options and form action before use.</p></div>
+</footer>
+</body>
+</html>

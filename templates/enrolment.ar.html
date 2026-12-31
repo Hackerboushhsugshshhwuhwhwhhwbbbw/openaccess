@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التسجيل في دورة — قالب OpenAccess</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#111;background:#fff;font-size:1.0625rem}
+.wrap{max-width:44rem;margin-inline:auto;padding-inline:1rem}
+header{border-bottom:2px solid #111;padding-block:.5rem}
+.brand{font-weight:700;margin:.25rem 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .75rem}
+main{padding-block:1rem 2rem}
+footer{border-top:1px solid #555;padding-block:1rem;color:#222}
+a{color:#0645ad}
+a:visited{color:#0b3d91}
+:focus{outline:3px solid #9a4a00;outline-offset:2px}
+.skip{position:absolute;inset-inline-start:1rem;top:-6rem;background:#111;color:#fff;padding:.75rem 1rem;min-height:44px;z-index:10}
+.skip:visited{color:#fff}
+.skip:focus{top:1rem}
+.field{margin-block:1.25rem}
+label{display:block;font-weight:700;margin-bottom:.25rem}
+.hint{color:#333;margin:.15rem 0 .4rem}
+input,select,textarea{width:100%;min-height:44px;padding:.6rem;border:2px solid #444;border-radius:4px;font:inherit;color:#111;background:#fff}
+textarea{min-height:7rem}
+fieldset{border:2px solid #555;border-radius:4px;margin-block:1.25rem;padding:.75rem 1rem 1rem}
+legend{font-weight:700;padding-inline:.4rem}
+.choice{display:flex;align-items:center;gap:.6rem;min-height:44px;padding-block:.35rem}
+.choice input{width:1.5rem;height:1.5rem;min-height:1.5rem;flex:none;margin:0}
+.choice label{font-weight:400;margin:0;cursor:pointer}
+button{min-height:48px;padding:.8rem 1.5rem;background:#0b5cad;color:#fff;border:2px solid #0b5cad;border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#084a8a;border-color:#084a8a}
+.error-summary{border:3px solid #b00020;padding:1rem;margin-block:1rem}
+.error-text{color:#b00020;font-weight:700;margin:.3rem 0}
+[aria-invalid="true"]{border-color:#b00020}
+.summary{border:2px solid #555;border-radius:4px;padding:.5rem 1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+<header>
+<div class="wrap">
+<p class="brand">قوالب OpenAccess الميسّرة</p>
+<nav aria-label="أقسام الصفحة">
+<a href="#about">حول هذا النموذج</a>
+<a href="#help">المساعدة وبيانات الاتصال</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>التسجيل في دورة</h1>
+<p>استعمل هذا النموذج للتسجيل في دورة. سنؤكد مكانك عبر البريد الإلكتروني أو الهاتف.</p>
+<section id="about" aria-labelledby="about-h">
+<h2 id="about-h">قبل أن تبدأ</h2>
+<ul>
+<li>يستغرق تعبئة النموذج حوالي 5 دقائق.</li>
+<li>الحقول المعلّمة بـ«مطلوب» يجب تعبئتها.</li>
+<li>يمكنك طلب مواد الدورة بصيغة أخرى في خانة احتياجات إمكانية الوصول.</li>
+</ul>
+</section>
+<section aria-labelledby="form-h">
+<h2 id="form-h">نموذج التسجيل</h2>
+<!--
+  نمط ملخص الأخطاء (يُنفَّذ في الخادم؛ لا حاجة إلى جافاسكربت):
+  إذا فشل التحقق، أعد عرض الصفحة مع الاحتفاظ بالقيم المُدخلة، وضع صندوق
+  ملخص (class error-summary) في أعلى main بعنوان «توجد مشكلة» وقائمة روابط،
+  رابط لكل خطأ يشير إلى معرف الحقل (مثال: #email). أعطِ الملخص
+  tabindex=-1 وأضف role=alert ليُعلَن، أو انقل التركيز إليه بسكربت صغير
+  اختياري. علّم كل حقل غير صالح بـ aria-invalid=true وأضف بجانبه عنصر رسالة
+  خطأ (class error-text)، وأضف معرف عنصر الرسالة إلى قائمة
+  aria-describedby للحقل. مثال كبيانات:
+    field=email  aria-invalid=true  describedby=email-hint,email-error
+    error element id=email-error
+  لا تعتمد على اللون وحده أبداً: الملخص ونص الخطأ يحملان المعنى.
+  استبدل قيمة action في النموذج بوجهة الخادم الخاصة بك قبل الاستعمال.
+-->
+<form method="post" action="#">
+<div class="field">
+<label for="full-name">الاسم الكامل (مطلوب)</label>
+<p class="hint" id="full-name-hint">اسمك الكامل كما يظهر في بطاقة الهوية.</p>
+<input id="full-name" name="full-name" aria-describedby="full-name-hint" required autocomplete="name" type="text">
+</div>
+<div class="field">
+<label for="email">البريد الإلكتروني (مطلوب)</label>
+<p class="hint" id="email-hint">نرسل التأكيد إلى هذا العنوان.</p>
+<input id="email" name="email" aria-describedby="email-hint" required autocomplete="email" inputmode="email" dir="ltr" type="email">
+</div>
+<div class="field">
+<label for="phone">رقم الهاتف (مطلوب)</label>
+<p class="hint" id="phone-hint">أضف رمز البلد، مثال: <bdi dir="ltr">+213 555 000 000</bdi>.</p>
+<input id="phone" name="phone" aria-describedby="phone-hint" required autocomplete="tel" inputmode="tel" dir="ltr" type="tel">
+</div>
+<div class="field">
+<label for="date-of-birth">تاريخ الميلاد (اختياري)</label>
+<p class="hint" id="date-of-birth-hint">فقط إذا كانت الدورة تشترط سناً معيناً. الصيغة تعتمد على متصفحك.</p>
+<input id="date-of-birth" name="date-of-birth" aria-describedby="date-of-birth-hint" autocomplete="bday" type="date">
+</div>
+<div class="field">
+<label for="course">الدورة (مطلوب)</label>
+<p class="hint" id="course-hint">اختر دورة واحدة. تظهر تواريخ البدء بجانب كل دورة.</p>
+<select id="course" name="course" aria-describedby="course-hint" required>
+<option value="">اختر دورة</option>
+<option value="computer-basics">أساسيات الحاسوب — تبدأ في 12 يناير</option>
+<option value="english-for-work">الإنجليزية للعمل — تبدأ في 19 يناير</option>
+<option value="accounting-basics">أساسيات المحاسبة — تبدأ في 26 يناير</option>
+</select>
+</div>
+<fieldset aria-describedby="level-hint"><legend>مستواك الحالي (مطلوب)</legend>
+<p class="hint" id="level-hint">اختر الخيار الأقرب إلى خبرتك.</p>
+<div class="choice"><input id="level-beginner" name="level" type="radio" value="beginner" aria-describedby="level-hint" required><label for="level-beginner">مبتدئ — أنا جديد في هذا المجال</label></div>
+<div class="choice"><input id="level-some-experience" name="level" type="radio" value="some-experience" aria-describedby="level-hint" required><label for="level-some-experience">لدي بعض الخبرة — درست أو عملت في هذا المجال من قبل</label></div>
+<div class="choice"><input id="level-advanced" name="level" type="radio" value="advanced" aria-describedby="level-hint" required><label for="level-advanced">متقدم — أستطيع إنجاز معظم المهام وحدي</label></div>
+</fieldset>
+<fieldset aria-describedby="contact-preferences-hint"><legend>كيف يمكننا التواصل معك حول هذه الدورة؟ (اختياري)</legend>
+<p class="hint" id="contact-preferences-hint">اختر كل ما يناسبك. نتواصل معك حول هذا التسجيل فقط.</p>
+<div class="choice"><input id="contact-preferences-email" name="contact-preferences" type="checkbox" value="email" aria-describedby="contact-preferences-hint"><label for="contact-preferences-email">البريد الإلكتروني</label></div>
+<div class="choice"><input id="contact-preferences-phone" name="contact-preferences" type="checkbox" value="phone" aria-describedby="contact-preferences-hint"><label for="contact-preferences-phone">مكالمة هاتفية</label></div>
+<div class="choice"><input id="contact-preferences-sms" name="contact-preferences" type="checkbox" value="sms" aria-describedby="contact-preferences-hint"><label for="contact-preferences-sms">رسالة نصية (SMS)</label></div>
+</fieldset>
+<div class="field">
+<label for="accessibility-needs">احتياجات إمكانية الوصول (اختياري)</label>
+<p class="hint" id="accessibility-needs-hint">أخبرنا بأي شيء يساعدك على المشاركة، مثل خط كبير أو مترجم لغة إشارة أو مدخل بلا درجات. لست مضطراً لمشاركة تفاصيل طبية.</p>
+<textarea id="accessibility-needs" name="accessibility-needs" aria-describedby="accessibility-needs-hint" rows="5"></textarea>
+</div>
+<div class="field"><p class="hint" id="consent-hint">يمكنك الانسحاب في أي وقت بالتواصل معنا.</p><div class="choice"><input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="consent-hint" required><label for="consent">أؤكد أن المعلومات التي قدمتها صحيحة وأوافق على التواصل معي حول هذا التسجيل. (مطلوب)</label></div></div>
+<p><button type="submit">إرسال التسجيل</button></p>
+</form>
+</section>
+<section id="help" aria-labelledby="help-h">
+<h2 id="help-h">المساعدة وبيانات الاتصال</h2>
+<p>إذا احتجت مساعدة في تعبئة هذا النموذج، أو احتجته بصيغة أخرى (مثل ورقية أو بخط كبير)، تواصل معنا وسنساعدك.</p>
+<ul>
+<li><a href="mailto:support@example.org">راسل فريق الدعم عبر <bdi dir="ltr">support@example.org</bdi></a></li>
+<li><a href="tel:+21300000000">اتصل بفريق الدعم على <bdi dir="ltr">+213 00 000 000</bdi></a></li>
+</ul>
+</section>
+</main>
+<footer>
+<div class="wrap"><p>قالب OpenAccess. استبدل بيانات الاتصال والخيارات التجريبية ووجهة إرسال النموذج قبل الاستعمال.</p></div>
+</footer>
+</body>
+</html>
